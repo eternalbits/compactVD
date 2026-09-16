@@ -483,11 +483,21 @@ public class FrontEnd extends JFrame {
 	}
 	
 	/**
+	 * A JMenuItem with minor changes
+	 */
+	private JMenuItem setMenuItem(String text) {
+		final JMenuItem item = new JMenuItem("  "+res.getString(text));
+		item.setIcon(new ImageIcon(getResource(text+".png")));
+		item.setMargin(new Insets(2, -22, 2, 2));
+		return item;
+	}
+	
+	/**
 	 * Place the PopupMenu with its dependencies under the JComponent source
 	 */
 	private void setComponentPopupMenu(JComponent source) {
-		final JMenuItem refresh = new JMenuItem(res.getString("refresh"));
-		final JMenuItem close = new JMenuItem(res.getString("close"));
+		final JMenuItem refresh = setMenuItem("refresh");
+		final JMenuItem close = setMenuItem("close");
 		final JPopupMenu popup = new JPopupMenu();
 		popup.add(refresh);
 		popup.add(close);
