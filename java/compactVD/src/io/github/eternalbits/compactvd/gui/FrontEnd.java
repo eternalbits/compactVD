@@ -488,7 +488,7 @@ public class FrontEnd extends JFrame {
 	private JMenuItem setMenuItem(String text) {
 		final JMenuItem item = new JMenuItem("  "+res.getString(text));
 		item.setIcon(new ImageIcon(getResource(text+".png")));
-		item.setMargin(new Insets(2, -22, 2, 2));
+		item.setMargin(new Insets(2, 2, 2, 2));
 		return item;
 	}
 	
