@@ -92,12 +92,15 @@ class SettingsDialog extends JDialog {
 	}
 	
 	static int LanguageCode(String language, String country) {
+		int j = 1; // en-US
 		for (int i = 0; i < languages.length; i++) {
-			if (languages[i].language.equals(language) && languages[i].country.equals(country)) {
-				return i;
+			if (languages[i].language.equals(language)) {
+				if (languages[i].country.equals(country))
+					return i;
+				j = i;
 			}
 		}
-		return 1; // en-US
+		return j;
 	}
 	
 	SettingsDialog(final FrontEnd app) {
